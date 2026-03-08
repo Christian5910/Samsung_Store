@@ -1,0 +1,573 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+
+/* CABECALHO */
+.cabecalho {
+    background-color: #8c0000;
+    width: 100%;
+    
+    align-items: center;
+    justify-content: space-between;
+
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 0 0 10px 10px; 
+}
+
+.logo {
+    width: 300px;
+    margin-left: 70px;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #8c0000;
+    padding: 30px 10px;
+    margin-top: 40px;
+    /* arredondado em cima*/
+    border-radius: 8px 8px 0 0;
+    color: white;
+}
+
+/* --- Conteúdo do Rodapé --- */
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.footer-links{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Se o link contém "gmail.com", pinta de bordo */
+.footer-links a:hover[href*="gmail.com"] {
+    background-color: #EA4335;
+}
+
+/* Se o link contém "github", pinta de cinza escuro */
+.footer-links a:hover[href*="github"] {
+    background-color: #24292f;
+}
+
+.footer-links a:hover[href*="instagram"] {
+    background-color: #E4405F;
+}
+
+
+footer a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+footer a:hover {
+    background-color: rgb(0, 174, 255);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* LINKS */
+.menu ul li a {
+    text-decoration: none;
+    color: #FFFFFF;
+    display: block; /* Ocupa toda a largura e altura do LI */
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    transition: all 0.3s ease; /* Transição suave para tudo */
+}
+
+/* 1º MENU PRINCIPAL */
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px;
+}
+
+.menu ul li {
+    border-radius: 6px;
+}
+
+.menu ul li:hover{
+    transform: translateY(-3px);
+    transition: 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background-color: #4D4D4D;
+    cursor: pointer;
+}
+
+.menu > ul > li {
+    background-color: #000000;
+    color: #FFFFFF;
+    float: left;
+    display: block;
+    width: 200px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid #FFFFFF;
+    border-radius: 6px;
+    margin-left: 8px;
+    position: relative;
+
+    transition-delay: 0.2s;  /* espera 0.2 segundos antes de fechar */
+
+}
+
+.menu > ul > li:hover {
+    background-color: #8d0000;
+    cursor: pointer;
+}
+
+/* CONTAINER DO SUBMENU (invisível por padrão) */
+.menu .caixa {
+    display: none;
+    position: absolute;
+    top: 45px; /* altura do item do menu */
+    left: 0;
+    width: 190px;
+    z-index: 10;
+
+    /* Cria uma ponte invisível entre o item e o submenu */
+    padding-top: 10px;
+    margin-top: -5px;
+}
+
+/* Mostrar container quando passar o mouse no item Produtos */
+.menu > ul > li:hover > .caixa {
+    display: block;
+
+}
+
+/* Itens dentro do submenu */
+.menu .caixa ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu .caixa li {
+    background-color: #000000;
+    color: #FFFFFF;
+    width: 197px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #FFFFFF;
+    border-top: none; /* evita borda duplicada */
+    position: relative;
+}
+
+.menu .caixa li:hover {
+    background-color: #760000;
+}
+
+/* CONTAINER DO SUBSUBMENU (invisível por padrão) */
+.menu .caixa2 {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: -260px; 
+    width: 200px;
+    z-index: 20;
+
+    /* Cria uma ponte invisível entre o item e o subsubmenu */
+    padding-left: -15px;
+    margin-left: 5px;
+}
+
+/* Mostrar subsubmenu quando passar o mouse em Impressora */
+.menu .caixa li:hover > .caixa2 {
+    display: block;
+}
+
+/* Itens dentro do subsubmenu */
+.menu .caixa2 ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu .caixa2 li {
+    background-color: #000000;
+    color: #FFFFFF;
+    width: 250px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #FFFFFF;
+}
+
+.menu .caixa2 li:hover {
+    background-color: #4a0000;
+}
+
+/* Remover margem esquerda do primeiro item dos submenus */
+.menu .caixa li:first-child,
+.menu .caixa2 li:first-child {
+    border-top: 1px solid #FFFFFF;
+}
+
+/* 2ª PARTE - Ajustes, imagem e textos */
+.logo {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+nav {
+    margin-bottom: 10px;
+}
+
+.imagem {
+    background-image: url(assets/fundo.jpg);
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: -50px;
+    padding: 80px 20px;
+}
+
+header {
+    position: absolute;
+}
+
+.imagem h1 {
+    font-size: 52px;
+    color: #FFFFFF;
+    text-align: center;
+    margin-top: 130px;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+
+.imagem h2 {
+    color: #FFFFFF;
+    font-size: 27px;
+    max-width: 700px;
+    text-align: center;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+
+.imagem h3 {
+    color: #FFFFFF;
+    font-size: 24px;
+    max-width: 700px;
+    text-align: center;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+
+.imagem p {
+    color: #FFFFFF;
+    margin-bottom: 30px;
+    text-align: center;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+
+#p2{
+    color: #333;
+    font-size: 14px;
+}
+
+/* --- NOVA ESTRUTURA DE CONTEÚDO --- */
+
+/* O "BOX" SOBRE NÓS */
+.outro {
+    background-color: rgba(0, 0, 0, 0.75); /* Fundo escuro transparente */
+    max-width: 800px; /* Largura máxima para não cansar a leitura */
+    padding: 40px;
+    margin: 40px auto;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.outro h2 {
+    color: #FFFFFF;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.outro h2, #outh2 {
+    display: block;      /* Garante que ele se comporte como bloco */
+    width: 100%;         /* Ocupa a largura total do container pai */
+    text-align: center;  /* Centraliza o texto internamente */
+    margin: 0 auto 20px auto; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.outro p {
+    color: #FFFFFF;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* VITRINE */
+
+/* ESTILO DOS BOTÕES DA VITRINE */
+.vitrine ul {
+    list-style: none;
+    padding: 0;
+    margin: 40px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px; /* Espaço entre os botões */
+}
+
+.vitrine ul li {
+    width: 220px; /* Largura similar aos botões do menu */
+    height: 50px;
+    line-height: 50px;
+    background-color: #000000;
+    border: 1px solid #FFFFFF;
+    border-radius: 6px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.vitrine ul li a {
+    text-decoration: none;
+    color: #FFFFFF;
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+}
+
+/* Efeito de Hover igual ao menu */
+.vitrine ul li:hover {
+    background-color: #4D4D4D;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}
+
+/* ESTILO PARA OS ARTIGOS*/
+
+article {
+    background-color: rgba(255, 255, 255, 0.05);
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 5px solid #B22222; /* Detalhe vermelho lateral */
+}
+
+article h2 {
+    color: #ff4d4d;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+article p {
+    color: #eee;
+    text-align: justify; /* Justificando o texto dos artigos */
+}
+
+hr {
+    width: 80%;         /* Define um tamanho para a linha */
+    margin: 20px auto;  /* O 'auto' nas laterais centraliza horizontalmente */
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.568); /* Linha mais sutil */
+}
+
+/* IMAGENS */
+
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+figcaption{
+    color: #eee;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 15px;
+    margin-top: 10px;      /* Espaço entre a imagem e o texto */
+    text-align: center;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+
+figure {
+    display: flex;
+    flex-direction: column; /* Força a legenda para baixo da imagem */
+    align-items: center;    /* Centraliza a imagem e o texto horizontalmente */
+    margin: 0;             /* Remove margens padrões do navegador */
+}
+
+figure img {
+    max-width: 100%;       /* Evita que a imagem transborde */
+    height: auto;
+    border-radius: 8px;    /* Opcional: deixa as bordas arredondadas */
+}
+
+.slides-vitrine {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.slides-vitrine img {
+    max-width: 250px;
+    height: auto;
+    border: 4px solid #333;
+    background: #000;
+}
+
+.preco-78 strong {
+    color: #ff4d4d;
+    font-size: 24px;
+}
+
+@media (max-width: 700px) {
+    /* 1. Ajuste do Header e Logo */
+    header {
+        position: relative; 
+        z-index: 10; /* Garante que o cabeçalho com borda arredondada fique por cima da imagem */
+    }
+
+    .cabecalho {
+        justify-content: center; 
+        padding: 20px 0 30px 0; /* Mais espaço embaixo para os botões não grudarem na borda vermelha */
+        /* A borda arredondada original continua intacta! */
+    }
+
+    .logo {
+        width: 80%; 
+        margin: 0 auto 30px auto; /* Mais respiro entre a logo e o primeiro botão */
+        display: block;
+    }
+
+    /* 2. Puxando o plano de fundo para tampar o branco */
+    .imagem {
+        margin-top: -20px; /* Puxa o fundo escuro para cima, escondendo o branco atrás do cabeçalho */
+        padding-top: 60px; /* Compensa o espaço para o conteúdo (H1) não colar lá em cima */
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    /* 3. Transformando o Menu em Coluna com respiro */
+    .menu {
+        width: 100%;
+    }
+
+    .menu > ul {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px; /* Espaço vertical entre os botões principais */
+    }
+
+    .menu > ul > li {
+        float: none; 
+        width: 85%; /* Reduzido de 90% para 85% para dar mais margem nas laterais */
+        height: auto; /* IMPORTANTE: Permite que o botão cresça para abraçar os submenus */
+        margin: 0;
+    }
+
+    /* 4. Hierarquia: Submenu (.caixa) e Sub-submenu (.caixa2) */
+    .menu .caixa, 
+    .menu .caixa2 {
+        position: static; /* Param de flutuar. Agora eles empurram o layout para baixo */
+        display: none;    /* Escondidos por padrão */
+        width: 95%;       /* Ficam levemente menores que o botão pai (efeito de hierarquia) */
+        margin: 5px auto 0 auto;
+        border: none;
+    }
+
+    /* Quando clicar/tocar no menu principal ou no submenu, abre a próxima caixa */
+    .menu > ul > li:hover > .caixa,
+    .menu .caixa li:hover > .caixa2 {
+        display: block;
+    }
+
+    /* Ajuste dos itens internos dos submenus */
+    .menu .caixa li, 
+    .menu .caixa2 li {
+        width: 100%;
+        height: auto; /* Previne sobreposições nos filhos também */
+        margin: 5px 0;
+    }
+
+    /* 5. Ajustes de Conteúdo */
+    .imagem h1 {
+        margin-top: 0; 
+        font-size: 32px;
+    }
+
+    .outro {
+        padding: 20px;
+        margin: 20px auto;
+        width: 95%;
+    }
+
+    .vitrine ul {
+        gap: 15px; /* Mantém um espaço legal entre os botões da vitrine */
+    }
+
+    .vitrine ul li {
+        width: 85%; /* Mesma largura dos botões do menu para manter o padrão visual */
+    }
+    
+    .slides-vitrine img {
+        max-width: 100%; 
+    }
+}
